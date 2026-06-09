@@ -17,6 +17,16 @@ USERNAME = "khang3004"
 # Configuration for the featured projects
 PROJECTS = [
     {
+        "repo": "NeuralSymbolic_OmniIPS_Knowledge_Representation_Playground",
+        "name": "NeuralSymbolic OmniIPS",
+        "theme": "dracula",
+    },
+    {
+        "repo": "Edu_Omni_MyMind",
+        "name": "Edu Omni MyMind",
+        "theme": "synthwave",
+    },
+    {
         "repo": "forked_mini_dev_hcmus_underdogs",
         "name": "AgentSQL",
         "theme": "tokyonight",
