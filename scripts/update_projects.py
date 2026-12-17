@@ -13,32 +13,60 @@ END = "<!-- PROJECTS_END -->"
 
 REWARD = "https://github.com/khang3004/MultiColinearityReward_SYSTEM1CloudFlare"
 DINO = "https://github.com/nhanvu10092001/DINOv1"
+GEO = "https://github.com/khang3004/NeuralSymbolic_OmniIPS_Knowledge_Representation_Playground"
+EDU = "https://github.com/khang3004/Edu_Omni_MyMind"
+SQL = "https://github.com/khang3004/AgentSQL-Asym"
+FILM = "image/film/selected-work.mp4"
 
-FEATURED = f"""### [Multicollinearity in LLM reward models]({REWARD})
 
-I compared how Cloudflare Clef and human reviewers scored 2,000 HelpSteer2 responses. I collected the scores in Python and used 1,000 bootstrap samples in R to check how much the reward weights varied.
+def preview(repo, slug, alt):
+    base = f"image/film/{slug}"
+    return (
+        f'<a href="{repo}"><picture>'
+        f'<source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="{base}-phone-still.webp">'
+        f'<source media="(max-width: 600px)" srcset="{base}-phone.webp">'
+        f'<source media="(prefers-reduced-motion: reduce)" srcset="{base}-still.webp">'
+        f'<img src="{base}.webp" alt="{alt}">'
+        '</picture></a>'
+    )
 
-Clef's scores tracked each other more closely. Across four criteria, the mean absolute pairwise correlation on the training set was **0.195 for humans** and **0.627 for Clef-9B**.
 
-[![Absolute correlations among four criteria. Brighter cells indicate stronger correlations.](image/README/clef.svg)]({REWARD}/blob/main/r_analysis/final_report.pdf)
+FEATURED = f"""## Selected work
 
-[Interactive seminar](https://seminar.multicolinearitykhangds.workers.dev/) · [PDF (Vietnamese)]({REWARD}/blob/main/r_analysis/final_report.pdf)
+[Download the 30-second reel · 1080p MP4](https://github.com/khang3004/khang3004/raw/main/{FILM})
 
-### [Dr. DINO · Self-supervised object discovery]({DINO})
+{preview(DINO, 'dino', 'Dr. DINO · An airplane, its attention map and the resulting object mask')}
 
-Our team trained a vision transformer to find objects without labeled masks. I implemented the Dr. GRPO loss and post-training loop in PyTorch and built the 2×2 ablation benchmark.
+**[Dr. DINO]({DINO})** · [Paper]({DINO}/blob/main/papers/dr_dino.pdf) · [Ablation results]({DINO}/blob/main/output/ablation_2x2_results.csv)
 
-After ten epochs of post-training, our sparse model's policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
+Our vision transformer learned to find objects without labeled masks. I implemented the Dr. GRPO loss, the post-training loop and the 2×2 evaluation. After ten epochs of post-training, our sparse model’s policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
 
-[![Policy mIoU before and after Dr. GRPO on a scale of 0 to 100 percent](image/README/dino.svg)]({DINO}/blob/main/output/ablation_2x2_results.csv)
+{preview(REWARD, 'clef', 'Clef-9B · Six pairs of scoring criteria, with mean absolute correlations of 0.195 for people and 0.627 for Clef')}
 
-[Paper (PDF)]({DINO}/blob/main/papers/dr_dino.pdf) · [Ablation results]({DINO}/blob/main/output/ablation_2x2_results.csv)"""
+**[Clef-9B audit]({REWARD})** · [Demo](https://seminar.multicolinearitykhangds.workers.dev/) · [Report (VI)]({REWARD}/blob/main/r_analysis/final_report.pdf)
+
+I compared how people and Clef-9B rated **2,000 HelpSteer2 responses**. Across four criteria, the mean absolute correlation on the training set was **0.195 for people and 0.627 for Clef**. The interactive demo lets you change one weight and see which answer wins.
+
+{preview(GEO, 'geoips', 'GeoIPS · The three perpendicular projections of a moving point stay on the Simson line')}
+
+**[GeoIPS]({GEO})** · [See the proof]({GEO}/blob/main/assets/demo_simson_line_collinear_proof.png) · [Problem 13]({GEO}/blob/main/geometry_test_suite.md#problem-13-simson-line-theorem)
+
+As the green point moves, its three projections stay on the orange line. Why? GeoIPS turns the Vietnamese problem into geometric facts and asks its rule engine to prove `Collinear(X, Y, Z)`.
+
+{preview(EDU, 'edumind', 'EduMIND · A lecture switches from Vietnamese to English mid-sentence')}
+
+**[EduMIND]({EDU})** · [Transcription]({EDU}/blob/main/edumind/modules/speech_processor.py) · [Retrieval]({EDU}/blob/main/edumind/modules/rag_engine.py)
+
+Search for **attention mechanism** even when the rest of the lecture is in Vietnamese. EduMIND uses Whisper to transcribe the recording and Qdrant to find relevant passages in both the transcript and the slides.
+
+{preview(SQL, 'agentsql', 'AgentSQL · A BIRD question about the ratio of customers paying in EUR to those paying in CZK')}
+
+**[AgentSQL]({SQL})** · [Two queries]({SQL}/blob/main/results/master_pipeline_evaluation.json#L2-L13) · [Workflow]({SQL}/blob/main/src/text2sql_agent/workflow/agent_workflow.py)
+
+On **BIRD question 1471**, the reference query counts customers with `IIF`. The agent used `CASE WHEN` and got the same EUR-to-CZK ratio. The workflow routes failed queries back for correction."""
+
 
 OTHER = [
-    ("EduMIND", "Edu_Omni_MyMind", "Search lecture transcripts that mix Vietnamese and English."),
-    ("AgentSQL", "AgentSQL-Asym", "Select relevant tables and columns before generating SQL on BIRD."),
-    ("OmniIPS", "NeuralSymbolic_OmniIPS_Knowledge_Representation_Playground",
-     "Combine graph retrieval and symbolic rules to solve math and chemistry problems."),
     ("Gaussian mixtures", "gmm-imputation-clustering", "Cluster incomplete data and estimate missing values."),
     ("DataAnalysis Agent", "DataAnalysis_Agent", "Ask questions about a CSV and plot the results."),
     ("Vietnamese financial news", "FINANCIAL-SENTIMENT-ANALYSIS-onVietnamese-Stock-Market-Headlines",
@@ -65,7 +93,16 @@ def render_projects():
     )
     core, *groups = STACK.items()
     tools = "\n\n".join(f"### {name}\n\n{render_tools(items)}" for name, items in groups)
-    return f"""## {core[0]}
+    return f"""{FEATURED}
+
+<details>
+<summary>Five more projects</summary>
+
+{others}
+
+</details>
+
+## {core[0]}
 
 {render_tools(core[1])}
 
@@ -74,32 +111,40 @@ def render_projects():
 
 {tools}
 
-</details>
-
-## Research projects
-
-{FEATURED}
-
-<details>
-<summary>More projects</summary>
-
-{others}
-
 </details>"""
 
 
 def check_assets(readme):
     sources = re.findall(r'!\[.*?\]\((.*?)\)|<img src="([^"]+)"', readme)
     paths = [markdown or html for markdown, html in sources]
+    paths.extend(re.findall(r'<source [^>]*srcset="([^"]+)"', readme))
+    previews = [p for p in paths if p.endswith(".webp")]
+    if len(previews) != 20 or len(set(previews)) != 20:
+        raise SystemExit("Each of the five projects needs a preview and a poster for desktop and mobile")
+    movie = README.parent / FILM
+    if not movie.is_file():
+        raise SystemExit("Missing MP4 reel")
+    with movie.open("rb") as stream:
+        header = stream.read(12)
+    if header[4:8] != b"ftyp":
+        raise SystemExit("Missing or invalid MP4 reel")
     names = {f"image/stack/{slug}.svg": name for group in STACK.values() for slug, name, _ in group}
     if len(names) != sum(map(len, STACK.values())) or any(paths.count(p) != 1 for p in names):
         raise SystemExit("Missing or duplicated technology in the profile")
     for path in paths:
-        if not path.startswith("image/") or not path.endswith(".svg"):
-            raise SystemExit(f"Expected a local SVG, got {path}")
+        if not path.startswith("image/") or not path.endswith((".svg", ".webp")):
+            raise SystemExit(f"Expected a local SVG or WebP, got {path}")
         asset = README.parent / path
         if not asset.is_file():
             raise SystemExit(f"Missing image: {path}")
+        if path.endswith(".webp"):
+            data = asset.read_bytes()
+            if data[:4] != b"RIFF" or data[8:12] != b"WEBP" or len(data) != int.from_bytes(data[4:8], "little") + 8:
+                raise SystemExit(f"Invalid WebP: {path}")
+            animated = data[12:16] == b"VP8X" and bool(data[20] & 2)
+            if animated == path.endswith("-still.webp"):
+                raise SystemExit(f"Motion and still images switched: {path}")
+            continue
         root = ElementTree.parse(asset).getroot()
         title = root.findtext("{http://www.w3.org/2000/svg}title")
         if not title or (path in names and title != names[path]):
