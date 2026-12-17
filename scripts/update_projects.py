@@ -33,37 +33,37 @@ def preview(repo, slug, alt):
 
 FEATURED = f"""## Selected work
 
-[Download the 30-second reel · 1080p MP4](https://github.com/khang3004/khang3004/raw/main/{FILM})
+[Download the 30s reel (MP4, 1080p)](https://github.com/khang3004/khang3004/raw/main/{FILM})
 
 {preview(DINO, 'dino', 'Dr. DINO · An airplane, its attention map and the resulting object mask')}
 
 **[Dr. DINO]({DINO})** · [Paper]({DINO}/blob/main/papers/dr_dino.pdf) · [Ablation results]({DINO}/blob/main/output/ablation_2x2_results.csv)
 
-Our vision transformer learned to find objects without labeled masks. I implemented the Dr. GRPO loss, the post-training loop and the 2×2 evaluation. After ten epochs of post-training, our sparse model’s policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
+The model never saw a labeled mask during training. I implemented the Dr. GRPO loss and training loop, then ran a 2×2 experiment to separate the effects of the architecture and the training method. In ten epochs, our sparse model’s policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
 
 {preview(REWARD, 'clef', 'Clef-9B · Six pairs of scoring criteria, with mean absolute correlations of 0.195 for people and 0.627 for Clef')}
 
 **[Clef-9B audit]({REWARD})** · [Demo](https://seminar.multicolinearitykhangds.workers.dev/) · [Report (VI)]({REWARD}/blob/main/r_analysis/final_report.pdf)
 
-I compared how people and Clef-9B rated **2,000 HelpSteer2 responses**. Across four criteria, the mean absolute correlation on the training set was **0.195 for people and 0.627 for Clef**. The interactive demo lets you change one weight and see which answer wins.
+I compared human and model ratings of **2,000 HelpSteer2 responses**. Clef’s scores tracked each other more closely. Across four criteria, the mean absolute correlation on the training set was **0.627 for Clef and 0.195 for people**. Try changing a weight in the demo to see when the winning answer switches.
 
 {preview(GEO, 'geoips', 'GeoIPS · The three perpendicular projections of a moving point stay on the Simson line')}
 
 **[GeoIPS]({GEO})** · [See the proof]({GEO}/blob/main/assets/demo_simson_line_collinear_proof.png) · [Problem 13]({GEO}/blob/main/geometry_test_suite.md#problem-13-simson-line-theorem)
 
-As the green point moves, its three projections stay on the orange line. Why? GeoIPS turns the Vietnamese problem into geometric facts and asks its rule engine to prove `Collinear(X, Y, Z)`.
+Follow the green point around the circle. Its three projections stay on the orange line. GeoIPS reads the problem in Vietnamese and uses geometric rules to prove `Collinear(X, Y, Z)`.
 
 {preview(EDU, 'edumind', 'EduMIND · A lecture switches from Vietnamese to English mid-sentence')}
 
 **[EduMIND]({EDU})** · [Transcription]({EDU}/blob/main/edumind/modules/speech_processor.py) · [Retrieval]({EDU}/blob/main/edumind/modules/rag_engine.py)
 
-Search for **attention mechanism** even when the rest of the lecture is in Vietnamese. EduMIND uses Whisper to transcribe the recording and Qdrant to find relevant passages in both the transcript and the slides.
+A lecturer switches to English for two words, **attention mechanism**, then goes straight back to Vietnamese. EduMIND uses Whisper to transcribe the lecture and Qdrant to find the passage and the matching slide.
 
 {preview(SQL, 'agentsql', 'AgentSQL · A BIRD question about the ratio of customers paying in EUR to those paying in CZK')}
 
 **[AgentSQL]({SQL})** · [Two queries]({SQL}/blob/main/results/master_pipeline_evaluation.json#L2-L13) · [Workflow]({SQL}/blob/main/src/text2sql_agent/workflow/agent_workflow.py)
 
-On **BIRD question 1471**, the reference query counts customers with `IIF`. The agent used `CASE WHEN` and got the same EUR-to-CZK ratio. The workflow routes failed queries back for correction."""
+On **BIRD question 1471**, the reference query counts customers with `IIF`. The agent used `CASE WHEN` and got the same EUR-to-CZK ratio. If a query fails, the agent uses the database error to revise it."""
 
 
 OTHER = [
@@ -80,7 +80,7 @@ OTHER = [
 def render_tools(items):
     # A raw HTML block keeps GitHub from inserting a line break after each link.
     links = "\n".join(
-        f'<a href="{url}"><img src="image/stack/{slug}.svg" alt="{name}" width="132" /></a>'
+        f'<a href="{url}"><img src="image/stack/{slug}.svg" alt="{name}" width="124" /></a>'
         for slug, name, url in items
     )
     return f"<p>\n{links}\n</p>"
@@ -118,9 +118,17 @@ def check_assets(readme):
     sources = re.findall(r'!\[.*?\]\((.*?)\)|<img src="([^"]+)"', readme)
     paths = [markdown or html for markdown, html in sources]
     paths.extend(re.findall(r'<source [^>]*srcset="([^"]+)"', readme))
-    previews = [p for p in paths if p.endswith(".webp")]
+    previews = [p for p in paths if p.startswith("image/film/") and p.endswith(".webp")]
     if len(previews) != 20 or len(set(previews)) != 20:
         raise SystemExit("Each of the five projects needs a preview and a poster for desktop and mobile")
+    hero = {f"image/tide/khang{suffix}.webp" for suffix in ("", "-still", "-phone", "-phone-still")}
+    if any(paths.count(p) != 1 for p in hero):
+        raise SystemExit("Expected desktop and mobile hero animations and stills")
+    if '<a name="profile-top">' not in readme or 'href="#user-content-profile-top"' not in readme:
+        raise SystemExit("GitHub prefixes the profile return target with user-content-")
+    for slug in ("email", "linkedin", "orcid", "youtube", "return"):
+        if paths.count(f"image/tide/{slug}.svg") != 1:
+            raise SystemExit(f"Missing or duplicated profile link: {slug}")
     movie = README.parent / FILM
     if not movie.is_file():
         raise SystemExit("Missing MP4 reel")

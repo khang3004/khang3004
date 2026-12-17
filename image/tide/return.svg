@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="64">
+  <title>Back to top</title>
+  <defs>
+    <linearGradient id="horizon">
+      <stop stop-color="#3557af" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#7b9eff"/>
+      <stop offset=".42" stop-color="#eaabdf"/>
+      <stop offset=".5" stop-color="#ffce9e"/>
+      <stop offset=".58" stop-color="#eaabdf"/>
+      <stop offset=".77" stop-color="#7b9eff"/>
+      <stop offset="1" stop-color="#3557af" stop-opacity="0"/>
+    </linearGradient>
+    <path id="wave" d="M0 48Q146 3 260 42T474 43 M526 43Q620 6 740 42T1000 48" fill="none" stroke="url(#horizon)" stroke-width="1.7"/>
+    <path id="star" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="#d09fef"/>
+    <style>
+      @media(prefers-reduced-motion:no-preference){
+        #waves{animation:breathe 6s ease-in-out infinite;transform-origin:500px 44px}
+        #stars{animation:pulse 3s ease-in-out infinite}
+        @keyframes breathe{50%{transform:scaleY(.36)}}@keyframes pulse{50%{opacity:.4}}
+      }
+    </style>
+  </defs>
+  <svg width="100%" height="64" viewBox="0 0 1000 88" preserveAspectRatio="none">
+  <g id="waves">
+    <use href="#wave"/>
+    <use href="#wave" transform="translate(0 18) scale(1 .60)" opacity=".65"/>
+    <use href="#wave" transform="translate(0 43) scale(1 .07)" opacity=".7"/>
+    <use href="#wave" transform="translate(0 68) scale(1 -.48)" opacity=".55"/>
+    <use href="#wave" transform="translate(0 86) scale(1 -.88)" opacity=".4"/>
+  </g>
+  <g id="stars"><use href="#star" x="259" y="43"/><use href="#star" x="738" y="42"/></g>
+  </svg>
+  <svg x="50%" y="0" width="1" height="64" overflow="visible">
+  <g transform="translate(-400 -3.2) scale(.8)">
+  <circle cx="500" cy="44" r="26" fill="#100f20" stroke="#ffcca5" stroke-width="2"/>
+  <path d="M500 56V32m-10 10 10-10 10 10" fill="none" stroke="#ffcca5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></svg>
+</svg>
