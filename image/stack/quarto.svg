@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="44" viewBox="0 0 132 44">
+  <title>Quarto</title>
+  <rect x=".5" y=".5" width="131" height="43" rx="8" fill="#101f33" stroke="#29405a"/>
+  <svg x="10.0" y="10.0" width="24" height="24" viewBox="0 0 24 24" fill="#7DB7EB">
+    <path d="M12.65 12.854V24c6.042-.325 10.923-5.105 11.33-11.125H12.65Zm-1.504 0H.02c.427 5.94 5.166 10.699 11.105 11.105V12.854Zm1.505-1.505H24C23.675 5.247 18.753.325 12.65 0Zm-1.505 0V0C5.106.427.326 5.308 0 11.35Z"/>
+  </svg>
+  <text x="42" y="27" fill="#f0f5fc" font-size="14" font-weight="500" font-family="Arial, Helvetica, sans-serif">Quarto</text>
+</svg>

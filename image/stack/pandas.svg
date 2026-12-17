@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="44" viewBox="0 0 132 44">
+  <title>pandas</title>
+  <rect x=".5" y=".5" width="131" height="43" rx="8" fill="#101f33" stroke="#29405a"/>
+  <svg x="8.5" y="8.5" width="27" height="27" viewBox="0 0 128 128" fill="#000000">
+    <path fill="#edf2ff" d="M46.236 7.567h13.99v29.047h-13.99Zm0 59.668h13.99V96.28h-13.99Z"/><path fill="#ffca00" d="M46.236 45.092h13.99v13.705h-13.99Z"/><path fill="#edf2ff" d="M23.763 31.446h13.989V128h-13.99ZM68.245 91.2h13.99v29.046h-13.99Zm0-59.72h13.99v29.047h-13.99Z"/><path fill="#e70488" d="M68.245 69.011h13.99v13.705h-13.99Z"/><path fill="#edf2ff" d="M90.248 0h13.99v96.554h-13.99Z"/>
+  </svg>
+  <text x="42" y="27" fill="#f0f5fc" font-size="14" font-weight="500" font-family="Arial, Helvetica, sans-serif">pandas</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="186" viewBox="0 0 800 149">
+  <title>Mean absolute pairwise correlation</title>
+  <desc>Absolute correlations among four criteria on the 1,598 training responses. Brighter cells indicate stronger associations. The diagonal is 1.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".3"><stop stop-color="#101f35"/><stop offset="1" stop-color="#0a1b30"/></linearGradient>
+    <linearGradient id="cool"><stop stop-color="#5885fc"/><stop offset="1" stop-color="#9cc8ff"/></linearGradient>
+    <linearGradient id="warm"><stop stop-color="#0ab9b5"/><stop offset="1" stop-color="#88f3d4"/></linearGradient>
+  </defs>
+  <rect width="800" height="149" rx="13" fill="url(#ink)"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" fill="#ebf3ff">
+    <g transform="translate(42 24)" fill="#95bdff">
+      <rect x="0" y="0" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="26" y="0" width="23" height="23" rx="4" fill-opacity="0.494"/>
+      <rect x="52" y="0" width="23" height="23" rx="4" fill-opacity="0.226"/>
+      <rect x="78" y="0" width="23" height="23" rx="4" fill-opacity="0.165"/>
+      <rect x="0" y="26" width="23" height="23" rx="4" fill-opacity="0.494"/>
+      <rect x="26" y="26" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="52" y="26" width="23" height="23" rx="4" fill-opacity="0.086"/>
+      <rect x="78" y="26" width="23" height="23" rx="4" fill-opacity="0.102"/>
+      <rect x="0" y="52" width="23" height="23" rx="4" fill-opacity="0.226"/>
+      <rect x="26" y="52" width="23" height="23" rx="4" fill-opacity="0.086"/>
+      <rect x="52" y="52" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="78" y="52" width="23" height="23" rx="4" fill-opacity="0.362"/>
+      <rect x="0" y="78" width="23" height="23" rx="4" fill-opacity="0.165"/>
+      <rect x="26" y="78" width="23" height="23" rx="4" fill-opacity="0.102"/>
+      <rect x="52" y="78" width="23" height="23" rx="4" fill-opacity="0.362"/>
+      <rect x="78" y="78" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <text x="130" y="34" font-size="34" fill="#e1ebfb">Humans</text>
+      <text x="128" y="94" font-size="56" letter-spacing="-1.5" font-weight="700">0.195</text>
+    </g>
+    <path d="M400 25v99" stroke="#314765"/>
+    <g transform="translate(445 24)" fill="#6de9d6">
+      <rect x="0" y="0" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="26" y="0" width="23" height="23" rx="4" fill-opacity="0.897"/>
+      <rect x="52" y="0" width="23" height="23" rx="4" fill-opacity="0.738"/>
+      <rect x="78" y="0" width="23" height="23" rx="4" fill-opacity="0.550"/>
+      <rect x="0" y="26" width="23" height="23" rx="4" fill-opacity="0.897"/>
+      <rect x="26" y="26" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="52" y="26" width="23" height="23" rx="4" fill-opacity="0.796"/>
+      <rect x="78" y="26" width="23" height="23" rx="4" fill-opacity="0.599"/>
+      <rect x="0" y="52" width="23" height="23" rx="4" fill-opacity="0.738"/>
+      <rect x="26" y="52" width="23" height="23" rx="4" fill-opacity="0.796"/>
+      <rect x="52" y="52" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <rect x="78" y="52" width="23" height="23" rx="4" fill-opacity="0.304"/>
+      <rect x="0" y="78" width="23" height="23" rx="4" fill-opacity="0.550"/>
+      <rect x="26" y="78" width="23" height="23" rx="4" fill-opacity="0.599"/>
+      <rect x="52" y="78" width="23" height="23" rx="4" fill-opacity="0.304"/>
+      <rect x="78" y="78" width="23" height="23" rx="4" fill-opacity="1.000"/>
+      <text x="130" y="34" font-size="34" fill="#e1ebfb">Clef-9B</text>
+      <text x="128" y="94" font-size="56" letter-spacing="-1.5" font-weight="700">0.627</text>
+    </g>
+  </g>
+</svg>

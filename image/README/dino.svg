@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="186" viewBox="0 0 800 149">
+  <title>Dr. DINO policy mIoU on PASCAL VOC 2012</title>
+  <desc>Sparse model before and after ten epochs of Dr. GRPO post-training. Both scales run from 0 to 100 percent.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".3"><stop stop-color="#101f35"/><stop offset="1" stop-color="#0a1b30"/></linearGradient>
+    <linearGradient id="cool"><stop stop-color="#5885fc"/><stop offset="1" stop-color="#9cc8ff"/></linearGradient>
+    <linearGradient id="warm"><stop stop-color="#0ab9b5"/><stop offset="1" stop-color="#88f3d4"/></linearGradient>
+  </defs>
+  <rect width="800" height="149" rx="13" fill="url(#ink)"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" fill="#ebf3ff">
+    <g transform="translate(31 46)">
+      <text y="10" font-size="35">Before</text>
+      <rect x="219" y="-13" rx="5" width="350" height="26" fill="#24384f"/>
+      <rect x="219" y="-13" rx="5" width="107.765" height="26" fill="url(#cool)"/>
+      <path d="M306.5 -12v24M394 -12v24M481.5 -12v24" stroke="#0b1a30" stroke-width="2"/>
+      <text x="738" y="12" font-size="40" font-weight="700" letter-spacing="-.8" text-anchor="end" fill="#95bdff">30.79%</text>
+    </g>
+    <g transform="translate(31 104)">
+      <text y="10" font-size="35">After GRPO</text>
+      <rect x="219" y="-13" rx="5" width="350" height="26" fill="#24384f"/>
+      <rect x="219" y="-13" rx="5" width="143.185" height="26" fill="url(#warm)"/>
+      <path d="M306.5 -12v24M394 -12v24M481.5 -12v24" stroke="#0b1a30" stroke-width="2"/>
+      <text x="738" y="12" font-size="40" font-weight="700" letter-spacing="-.8" text-anchor="end" fill="#6de9d6">40.91%</text>
+    </g>
+  </g>
+</svg>

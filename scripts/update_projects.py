@@ -1,7 +1,11 @@
 """Render the curated project list offline, or check it in CI."""
 
 import argparse
+import re
 from pathlib import Path
+from xml.etree import ElementTree
+
+from stack import STACK
 
 README = Path(__file__).resolve().parents[1] / "README.md"
 START = "<!-- PROJECTS_START -->"
@@ -12,13 +16,21 @@ DINO = "https://github.com/nhanvu10092001/DINOv1"
 
 FEATURED = f"""### [Multicollinearity in LLM reward models]({REWARD})
 
-I used Python and R to compare Cloudflare Clef's scores with human ratings on 2,000 HelpSteer2 responses. On the training split, the mean absolute pairwise correlation across four criteria was **0.627 for Clef-9B and 0.195 for humans**. I then tested the stability of the reward weights across 1,000 bootstrap samples.
+I compared how Cloudflare Clef and human reviewers scored 2,000 HelpSteer2 responses. I collected the scores in Python and used 1,000 bootstrap samples in R to check how much the reward weights varied.
+
+Clef's scores tracked each other more closely. Across four criteria, the mean absolute pairwise correlation on the training set was **0.195 for humans** and **0.627 for Clef-9B**.
+
+[![Absolute correlations among four criteria. Brighter cells indicate stronger correlations.](image/README/clef.svg)]({REWARD}/blob/main/r_analysis/final_report.pdf)
 
 [Interactive seminar](https://seminar.multicolinearitykhangds.workers.dev/) · [PDF (Vietnamese)]({REWARD}/blob/main/r_analysis/final_report.pdf)
 
 ### [Dr. DINO · Self-supervised object discovery]({DINO})
 
-I wrote the Dr. GRPO loss and post-training loop in PyTorch, and built our team's 2×2 ablation benchmark. After ten epochs of post-training, our sparse vision transformer's policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
+Our team trained a vision transformer to find objects without labeled masks. I implemented the Dr. GRPO loss and post-training loop in PyTorch and built the 2×2 ablation benchmark.
+
+After ten epochs of post-training, our sparse model's policy mIoU on PASCAL VOC 2012 rose from **30.79% to 40.91%**.
+
+[![Policy mIoU before and after Dr. GRPO on a scale of 0 to 100 percent](image/README/dino.svg)]({DINO}/blob/main/output/ablation_2x2_results.csv)
 
 [Paper (PDF)]({DINO}/blob/main/papers/dr_dino.pdf) · [Ablation results]({DINO}/blob/main/output/ablation_2x2_results.csv)"""
 
@@ -37,12 +49,36 @@ OTHER = [
 ]
 
 
+def render_tools(items):
+    # A raw HTML block keeps GitHub from inserting a line break after each link.
+    links = "\n".join(
+        f'<a href="{url}"><img src="image/stack/{slug}.svg" alt="{name}" width="132" /></a>'
+        for slug, name, url in items
+    )
+    return f"<p>\n{links}\n</p>"
+
+
 def render_projects():
     others = "\n".join(
         f"- [{name}](https://github.com/khang3004/{repo}) · {summary}"
         for name, repo, summary in OTHER
     )
-    return f"""{FEATURED}
+    core, *groups = STACK.items()
+    tools = "\n\n".join(f"### {name}\n\n{render_tools(items)}" for name, items in groups)
+    return f"""## {core[0]}
+
+{render_tools(core[1])}
+
+<details>
+<summary>Full tech stack by category</summary>
+
+{tools}
+
+</details>
+
+## Research projects
+
+{FEATURED}
 
 <details>
 <summary>More projects</summary>
@@ -50,6 +86,24 @@ def render_projects():
 {others}
 
 </details>"""
+
+
+def check_assets(readme):
+    sources = re.findall(r'!\[.*?\]\((.*?)\)|<img src="([^"]+)"', readme)
+    paths = [markdown or html for markdown, html in sources]
+    names = {f"image/stack/{slug}.svg": name for group in STACK.values() for slug, name, _ in group}
+    if len(names) != sum(map(len, STACK.values())) or any(paths.count(p) != 1 for p in names):
+        raise SystemExit("Missing or duplicated technology in the profile")
+    for path in paths:
+        if not path.startswith("image/") or not path.endswith(".svg"):
+            raise SystemExit(f"Expected a local SVG, got {path}")
+        asset = README.parent / path
+        if not asset.is_file():
+            raise SystemExit(f"Missing image: {path}")
+        root = ElementTree.parse(asset).getroot()
+        title = root.findtext("{http://www.w3.org/2000/svg}title")
+        if not title or (path in names and title != names[path]):
+            raise SystemExit(f"Check title in {path}")
 
 
 def main():
@@ -66,6 +120,7 @@ def main():
     before, _, rest = original.partition(START)
     after = rest.partition(END)[2]
     updated = f"{before}{START}\n\n{render_projects()}\n\n{END}{after}"
+    check_assets(updated)
     if updated == original:
         return
     if args.check:
