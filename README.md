@@ -4,7 +4,7 @@
   <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="image/tide/khang-phone-still.webp">
   <source media="(max-width: 600px)" srcset="image/tide/khang-phone.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="image/tide/khang-still.webp">
-  <img src="image/tide/khang.webp" width="100%" alt="Khang Nguyen (KhangDS) · Data science and ML engineering. A luminous jellyfish drifts above a mountain lake.">
+  <img src="image/tide/khang.webp" width="100%" alt="Khang Nguyen (KhangDS) · Data science and ML engineering. A plane comes into focus, attention connects words, and an agent climbs a reward landscape.">
 </picture></p>
 
 I’m Khang, a master’s student in data science at the University of Science, VNU-HCM. I study how vision models find objects without labeled outlines and why AI graders tend to score correctness and coherence together.

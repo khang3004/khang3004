@@ -54,13 +54,60 @@ def type_layer(w, h):
     return layer.resize((w, h), Image.Resampling.LANCZOS)
 
 
+def scene_labels(lib, w, h, mobile):
+    # Place the words on the top faces of the attention tiles.
+    overlays = []
+    centers = np.empty((5, 2), dtype=np.float64)
+    lib.word_centers(w, h, centers.ctypes.data_as(ct.c_void_p))
+    cx = w * 0.746
+    for scene, title in enumerate(
+        ("Computer vision", "LLM attention", "Reinforcement learning")
+    ):
+        layer = Image.new("RGBA", (w * 2, h * 2))
+        pen = ImageDraw.Draw(layer)
+        font = ImageFont.truetype(
+            str(FONTS / "Avenir Next.ttc"), 76 if mobile else 55, index=6
+        )
+        pen.text(
+            (w if mobile else 2 * cx, h * 2 - 121 if mobile else 1091),
+            title,
+            fill="#ffe6d4",
+            anchor="mm",
+            font=font,
+            stroke_width=2,
+            stroke_fill="#22172d",
+        )
+        if scene == 1:
+            face = ImageFont.truetype(
+                str(FONTS / "HelveticaNeue.ttc"), 72 if mobile else 52, index=1
+            )
+            words = (
+                ("We", "see", "the", "plane", "fly")
+                if mobile
+                else ("The", "plane", "flies", "over", "water")
+            )
+            for word, (x, y) in zip(words, centers):
+                pen.text(
+                    (2 * x, 2 * y),
+                    word,
+                    fill="#ffdeb5" if word == "plane" else "#ffffff",
+                    anchor="mm",
+                    font=face,
+                )
+        overlays.append(layer.resize((w, h), Image.Resampling.LANCZOS))
+
+    return overlays
+
+
 def render(lib, mobile, sample):
     w, h = (800, 960) if mobile else (1280, 624)
     stem = "khang-phone" if mobile else "khang"
     sky = np.empty((h, w, 3), dtype=np.float32)
     lib.frame(w, h, sky.ctypes.data_as(ct.c_void_p), None, ct.c_double(0))
     typography = type_layer(w, h)
-    count = 100
+    count = 180
+
+    overlays = scene_labels(lib, w, h, mobile)
 
     def draw(i):
         buf = np.empty_like(sky)
@@ -75,13 +122,17 @@ def render(lib, mobile, sample):
         bloom = img.resize((w // 4, h // 4)).point(lambda n: max(0, n - 136) * 1.45)
         glow = bloom.filter(ImageFilter.GaussianBlur(4)).resize((w, h))
         img = ImageChops.screen(img, glow)
+        stage = i * 3 / count
+        overlay = overlays[round(stage) % 3]
+        opacity = max(0, min(1, (0.35 - abs(stage - round(stage))) / 0.06))
+        img.paste(overlay, mask=overlay.getchannel("A").point(lambda a: a * opacity))
         img.paste(typography, mask=typography.getchannel("A"))
         return img.resize(
             (640, 768) if mobile else (1120, 546), Image.Resampling.LANCZOS
         )
 
     if sample:
-        for i in (0, 39, 85):
+        for i in (0, 60, 120):
             draw(i).save(f"{stem}-{i}.png")
         return
     DEST.mkdir(exist_ok=True)
@@ -93,7 +144,7 @@ def render(lib, mobile, sample):
         save_all=True,
         append_images=frames[1:],
         loop=0,
-        quality=69,
+        quality=68,
         method=4,
         duration=50,
     )
@@ -123,6 +174,7 @@ if __name__ == "__main__":
             check=True,
         )
         renderer = ct.CDLL(str(so))
+        renderer.word_centers.restype = None
         renderer.frame.restype = None
         for phone in (False, True):
             render(renderer, phone, args.sample)
